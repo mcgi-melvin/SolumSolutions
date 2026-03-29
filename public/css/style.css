@@ -1,0 +1,241 @@
+html,
+body {
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+header .container {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+}
+
+header .custom-logo-link {
+    display: block;
+    width: 150px;
+    background-color: var(--e-global-color-d2cd46b);
+    border-radius: 0 50px 0;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    padding: 0;
+    overflow: hidden;
+
+    color: #000;
+    font-size: 30px;
+    text-align: center;
+}
+
+header .custom-logo-link img {
+    height: 100%;
+    object-fit: cover;
+}
+
+header .navigation .navigation-desktop {
+    background-color: #fff;
+    border-radius: 0 0 0 20px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+header .navigation ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+header .navigation ul li a {
+    position: relative;
+    display: block;
+    color: #000;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 85px;
+    text-decoration: none;
+    padding: 10px 30px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+header .navigation ul li.menu-btn a {
+    background-color: var(--e-global-color-9d18d2b);
+    color: #fff;
+}
+
+header .navigation ul li a:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 10px;
+    background-color: #02B5EF;
+    top: 0;
+    left: 0;
+    transition: all 0.6s ease-in-out;
+}
+
+header .navigation ul li.current-menu-item a {
+    font-weight: 700;
+}
+
+header .navigation ul li:hover a:before,
+header .navigation ul li.current-menu-item a:before {
+    background-color: #34414E;
+}
+
+header .navigation .navigation-mobile {
+    display: none;
+    height: 100%;
+}
+
+header .navigation .navigation-mobile button {
+    background-color: transparent;
+    border: none;
+    height: 100%;
+    padding: 20px;
+}
+
+header .navigation .navigation-mobile button svg {
+    width: 30px;
+}
+
+#mobile_menu {
+    position: fixed;
+    width: 50%;
+    height: calc(100% - 100px);
+    right: -50%;
+    top: 100px;
+    z-index: 9;
+    background-color: #34414e;
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+    border-radius: 20px 0 0 0;
+    padding: 50px 20px;
+    transition: all 0.3s ease-in-out;
+}
+
+#mobile_menu.open {
+    right: 0;
+}
+
+#mobile_menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#mobile_menu ul li a {
+    display: block;
+    position: relative;
+    color: #fff;
+    font-weight: 700;
+    padding-left: 20px;
+}
+
+#mobile_menu ul li a:before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    height: 100%;
+    background-color: #fff;
+    top: 0;
+    left: 0;
+}
+
+#mobile_menu ul li.current-menu-item a:before {
+    background-color: #6f7e8e;
+}
+
+.wpforms-form {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+}
+
+.wpforms-field-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.wpforms-field-container .wpforms-field-row:not(.choices) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.wpforms-field-container fieldset {
+    border: none;
+    padding: 0;
+}
+
+.wpforms-field-container input:not([type="checkbox"]),
+.wpforms-field-container textarea,
+.wpforms-field-container select {
+    background-color: #E8E8E8;
+    border: none;
+    border-radius: 20px;
+    padding: 12px 20px;
+}
+
+.wpforms-field-container .wpforms-field-checkbox ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.wpforms-field-container .wpforms-field-checkbox ul li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.wpforms-submit-container button[type="submit"] {
+    color: #fff;
+    background-color: #34414e;
+    border: none;
+    padding: 12px 30px;
+}
+
+#home_packages .position-sticky {
+    position: sticky;
+    top: 20px;
+}
+
+@media (max-width: 991px) {
+    header .navigation ul li a {
+        padding: 10px 20px 0;
+    }
+}
+
+@media (max-width: 800px) {
+    header .navigation ul li a {
+        padding: 10px 15px 0;
+    }
+}
+
+@media (max-width: 767px) {
+    header .navigation .navigation-desktop {
+        display: none;
+    }
+
+    header .navigation .navigation-mobile {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    #mobile_menu {
+        width: 70%;
+        right: -70%;
+    }
+}
